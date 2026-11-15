@@ -94,7 +94,11 @@ test('My Account will not save a form with missing or mismatched fields', async 
 test('Request Lab Membership opens and can be cancelled without sending', async ({ page }) => {
   const sent: Request[] = [];
   page.on('request', r => {
-    if (r.method() === 'POST' || /\/(Save\w*|\w*Membership\w*)\.gx/i.test(new URL(r.url()).pathname)) sent.push(r);
+    const path = new URL(r.url()).pathname;
+    // CheckSessionStatus.gx is the app's timed session poll (CheckSessionStatusService), so it can
+    // land at any moment and says nothing about the dialog.
+    if (/\/CheckSessionStatus\.gx$/i.test(path)) return;
+    if (r.method() === 'POST' || /\/(Save\w*|\w*Membership\w*)\.gx/i.test(path)) sent.push(r);
   });
   const form = await openMyAccount(page);
   sent.length = 0;
