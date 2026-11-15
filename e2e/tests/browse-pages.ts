@@ -125,7 +125,8 @@ export async function searchByLab(page: Page, filter: Locator, lab: string = LAB
     throw new Error('This account browses by lab (an admin). Set GNOMEX_LAB in e2e/.env to the lab to use.');
   }
   // Experiments and Data Tracks have a single "Select a lab..." picker; Analysis has a multi-select
-  // "Group(s)" list under More... whose type-to-filter box is (only) labelled "filter".
+  // "Group(s)" list under More... whose type-to-filter box is named "Group(s) filter" (just "filter"
+  // before custom-multi-combo-box took its label from aria-labelledby, 2026-11), so match "filter".
   const single = filter.getByRole('combobox', { name: LAB_PICKER });
   if (await single.count()) {
     await single.click();

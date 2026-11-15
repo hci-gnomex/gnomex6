@@ -48,7 +48,7 @@ import {debounceTime} from "rxjs/operators";
         </mat-option>
         <mat-option [classList]="customOptionClasses" *ngIf="this.includeLoadingOption" aria-live="polite">Loading...</mat-option>
       </mat-autocomplete>
-      <mat-error *ngIf="this.innerControl.hasError('required')" role="alert">{{ placeholder }} is required</mat-error>
+      <mat-error *ngIf="this.innerControl.hasError('required')" role="alert">{{ requiredMessage }}</mat-error>
     </mat-form-field>
   `,
   providers: [{
@@ -81,6 +81,15 @@ export class CustomComboBoxComponent implements AfterViewInit, OnChanges, OnDest
   @Input('aria-label') public ariaLabel: string = "";
   @HostBinding('attr.aria-labelledby') _ariaLabelledby = null;
   @Input('aria-labelledby') public ariaLabelledby: string = "";
+
+  /**
+   * Names the field by its label rather than its placeholder, which is often just "..." (so the
+   * message read "... is required").
+   */
+  public get requiredMessage(): string {
+    const name: string = UtilService.labelTextOf(this.ariaLabelledby) || this.ariaLabel || this.placeholder;
+    return name && name !== "..." ? name + " is required" : "Required";
+  }
 
   public readonly = false;
   public forceShowNone: boolean = false;

@@ -56,6 +56,10 @@ test('New Project needs a lab and a name before it can be saved, and Cancel save
 
 test('Upload Experiment Data enables Next only once the lab, organism, platform, type and project are chosen', async ({ page }) => {
   const changes = watchChanges(page);
+  // The page asks for every organism (GetOrganismList.gx); seen 2026-11 taking 8-21 s here, longer
+  // than chooseOption waits for options. Home asks too, so match this page's request by its referer.
+  const organisms = page.waitForResponse(r => r.url().includes('GetOrganismList.gx')
+    && /new-external-experiment/.test(r.request().headers()['referer'] || ''), { timeout: 90_000 });
   await openWithLabs(page, 'Upload Experiment data');
   await expect(page).toHaveTitle('Upload Experiment Data — GNomEx');
   const setup = page.getByRole('tabpanel', { name: 'Setup' });
@@ -67,6 +71,7 @@ test('Upload Experiment Data enables Next only once the lab, organism, platform,
   // Choosing a lab loads its projects.
   const lab = await chooseOption(page, setup.getByRole('combobox', { name: 'Lab group' }), LABS);
   expect(lab, 'labs are listed').not.toBeNull();
+  await organisms;
   const organism = await chooseOption(page, setup.getByRole('combobox', { name: 'Organism' }), ['Human', 'Homo sapiens']);
   expect(organism, 'organisms are listed').not.toBeNull();
   await expect(next, 'a platform, type and project are still needed').toBeDisabled();

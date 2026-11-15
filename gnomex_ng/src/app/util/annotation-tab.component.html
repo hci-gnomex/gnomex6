@@ -38,8 +38,7 @@
                                         [formControl]="this.form.controls[annot.name]"
                                         [options]="annot.PropertyOption"
                                         (selectionChanged)="selectOpts($event, annot)"
-                                        displayField="name"
-                                        [attr.aria-label]="annot.name + ' multi-select'">
+                                        displayField="name">
                 </custom-multi-combo-box>
             </div>
             <div *ngSwitchCase="'OPTION'" class="annot-control">
