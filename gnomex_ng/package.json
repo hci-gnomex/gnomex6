@@ -50,7 +50,7 @@
     "jshint": "^2.9.5",
     "jspdf": ">=2.3.1",
     "mobx": "5.14.2",
-    "moment": "2.24.0",
+    "moment": "2.31.0",
     "ng-dynamic-component": "^6.1.0",
     "ng2-charts": "^2.4.2",
     "ng2-img-max": "^2.1.15",
