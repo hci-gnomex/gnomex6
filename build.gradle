@@ -6,7 +6,7 @@ buildscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath 'com.amazonaws:aws-java-sdk-bom:1.12.411'
+        classpath 'com.amazonaws:aws-java-sdk-bom:1.12.797'
     }
 }
 
@@ -27,7 +27,7 @@ repositories {
 
 dependencies {
 
-    implementation platform('com.amazonaws:aws-java-sdk-bom:1.12.132')
+    implementation platform('com.amazonaws:aws-java-sdk-bom:1.12.797')
     implementation 'com.amazonaws:aws-java-sdk-s3'
 
     runtimeOnly fileTree(dir: 'libEnv', include: 'hci-servlet-filter-nocache-1.0.1.jar')
