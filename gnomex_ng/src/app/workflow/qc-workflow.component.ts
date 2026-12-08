@@ -49,9 +49,9 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 })
 
 export class QcWorkflowComponent implements OnInit, OnChanges {
-    @ViewChild("requestInput", {static: false}) requestInput: ElementRef;
-    @ViewChild("coreFacility", {static: false}) coreFacilityInput: ElementRef;
-    @ViewChild("oneEmWidth", {static: false}) oneEmWidth: ElementRef;
+    @ViewChild("requestInput") requestInput: ElementRef;
+    @ViewChild("coreFacility") coreFacilityInput: ElementRef;
+    @ViewChild("oneEmWidth") oneEmWidth: ElementRef;
 
     @Input() mode: string;
 
@@ -72,7 +72,7 @@ export class QcWorkflowComponent implements OnInit, OnChanges {
     private preSelectedCore: any;
     private hide260230: boolean = true;
     private gridApi: GridApi;
-    private label: string = "Combined Sample Quality";
+    public label: string = "Combined Sample Quality";
     private codeStepNext: string = "ALL";
 
     public allRequestCategories: any[] = [];

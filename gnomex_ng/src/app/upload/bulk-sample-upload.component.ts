@@ -1,5 +1,5 @@
 import {Component, ElementRef, OnDestroy, ViewChild} from '@angular/core';
-import {MatDialogConfig, MatDialogRef} from "@angular/material";
+import { MatDialogConfig, MatDialogRef } from "@angular/material/dialog";
 import {Router} from "@angular/router";
 import {DialogsService, DialogType} from "../util/popup/dialogs.service";
 import {SampleUploadService} from "./sample-upload.service";
@@ -99,15 +99,15 @@ import {IGnomexErrorResponse} from "../util/interfaces/gnomex-error.response.mod
     `]
 }) export class BulkSampleUploadComponent extends BaseGenericContainerDialog implements OnDestroy {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
-    @ViewChild('fileInput', {static: false}) fileInput: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
+    @ViewChild('fileInput') fileInput: ElementRef;
 
     public actionType: any = ActionType;
 
     public file: any;
-    protected fileParsed: boolean = false;
-    protected fileUploaded: boolean = false;
-    protected fatalErrorsEncountered: boolean = false;
+    public fileParsed: boolean = false;
+    public fileUploaded: boolean = false;
+    public fatalErrorsEncountered: boolean = false;
     protected showErrorsAndSamplesScreen: boolean = false;
     protected showErrorsAboveSamples: boolean = true;
     protected selectedAll: boolean = true;

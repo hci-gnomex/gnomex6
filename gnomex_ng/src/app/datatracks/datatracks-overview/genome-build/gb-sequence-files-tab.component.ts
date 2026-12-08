@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit} from "@angular/core";
 import {FormBuilder} from "@angular/forms"
 import {PrimaryTab} from "../../../util/tabs/primary-tab.component"
 import {ActivatedRoute} from "@angular/router";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {CreateSecurityAdvisorService} from "../../../services/create-security-advisor.service";
 import {GridOptions} from "ag-grid-community";
 import {ConstantsService} from "../../../services/constants.service";
@@ -67,8 +67,8 @@ export class GBSequenceFilesTabComponent extends PrimaryTab implements OnInit, O
     public gridOpt:GridOptions = {};
     public newPage:string;
     public removePage:string;
-    private enableUpload:boolean = true;
-    private enableRemove:boolean = false;
+    public enableUpload:boolean = true;
+    public enableRemove:boolean = false;
     private validSubscription:Subscription;
     private idGenomeBuild:string;
     private datatracksTreeNodeSubscription: Subscription;

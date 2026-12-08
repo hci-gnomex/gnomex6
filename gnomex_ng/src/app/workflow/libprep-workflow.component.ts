@@ -36,9 +36,9 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 })
 
 export class LibprepWorkflowComponent {
-    @ViewChild("requestInput", {static: false}) requestInput: ElementRef;
-    @ViewChild("coreFacility", {static: false}) coreFacilityInput: ElementRef;
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild("requestInput") requestInput: ElementRef;
+    @ViewChild("coreFacility") coreFacilityInput: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
     private emToPxConversionRate: number = 13;
 
@@ -60,7 +60,7 @@ export class LibprepWorkflowComponent {
     private gridApi: GridApi;
     private barCodes: any[] = [];
     private coreAdmins: any[] = [];
-    private label = "Illumina Library Prep";
+    public label = "Illumina Library Prep";
     public codeStepNext: string = "";
     private preCodeStepNext: string = "";
 

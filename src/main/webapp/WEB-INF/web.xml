@@ -20,7 +20,7 @@
 
 	<context-param>
 		<param-name>html5-push-state-filter-target</param-name>
-		<param-value>/index.07.01.07.html</param-value>
+		<param-value>/index.07.00.40.html</param-value>
 	</context-param>
 
 	<context-param>
@@ -359,6 +359,14 @@
 	</servlet>
 
 	<servlet>
+		<servlet-name>MakeCartOScopeLinks</servlet-name>
+		<servlet-class>
+			hci.gnomex.controller.MakeCartOScopeLinks
+		</servlet-class>
+	</servlet>
+
+
+	<servlet>
 		<servlet-name>ApproveUser</servlet-name>
 		<servlet-class>
 			hci.gnomex.controller.ApproveUser
@@ -641,6 +649,11 @@
 	</servlet-mapping>
 
 	<servlet-mapping>
+		<servlet-name>MakeCartOScopeLinks</servlet-name>
+		<url-pattern>/MakeCartOScopeLinks.gx</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
 		<servlet-name>ApproveUser</servlet-name>
 		<url-pattern>/ApproveUser.gx</url-pattern>
 	</servlet-mapping>
@@ -698,7 +711,7 @@
 		<filter-class>hci.servlet.filter.CorsFilter</filter-class>
 		<init-param>
 			<param-name>cors.allowed.origins</param-name>
-			<param-value>http://localhost,http://localhost:8080,http://localhost:8081,http://localhost:8084,https://hci-bio-app-old.hci.utah.edu:8445</param-value>
+			<param-value>http://localhost,http://localhost:8080,http://localhost:8081,http://localhost:8084,https://hci-bio-app-old.hci.utah.edu:8445,https://hci-bio-app.hci.utah.edu,https://hci-apps-ext.hci.utah.edu</param-value>
 		</init-param>
 		<init-param>
 			<param-name>cors.support.credentials</param-name>
@@ -733,7 +746,7 @@
 		<url-pattern>/*</url-pattern>
 	</filter-mapping>
 
-	<!-- Session timeout set to 4 hours -->
+	<!-- Session timeout set to 24 hours -->
 	<session-config>
 		<session-timeout>1440</session-timeout>
 		<cookie-config>
@@ -746,7 +759,7 @@
 
 
 	<welcome-file-list>
-		<welcome-file>index.07.01.07.html</welcome-file>
+		<welcome-file>index.07.00.40.html</welcome-file>
 	</welcome-file-list>
 
 	<resource-ref>

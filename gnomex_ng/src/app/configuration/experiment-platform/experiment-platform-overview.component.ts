@@ -8,7 +8,8 @@ import {EpSampleTypeTabComponent} from "./ep-sample-type-tab.component";
 import {Subscription} from "rxjs";
 import {DialogsService} from "../../util/popup/dialogs.service";
 import {ConfigureAnnotationsComponent} from "../../util/configure-annotations.component";
-import {MatDialog, MatDialogConfig, MatTabChangeEvent} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
+import { MatTabChangeEvent } from "@angular/material/tabs";
 import {HttpParams} from "@angular/common/http";
 import {IconTextRendererComponent} from "../../util/grid-renderers";
 import {EpPipelineProtocolTabComponent} from "./ep-pipeline-protocol-tab.component";
@@ -61,7 +62,7 @@ export class ExperimentPlatformOverviewComponent implements OnInit, OnDestroy{
 
     public readonly rowSelection = "single";
     private rowData = [];
-    private gridOpt:GridOptions = {};
+    public gridOpt:GridOptions = {};
     private selectRowIndex:number = -1 ;
     public  selectedPlatformList:any[] = [];
     public experimentPlatformTabs: any[] = [];
@@ -99,7 +100,7 @@ export class ExperimentPlatformOverviewComponent implements OnInit, OnDestroy{
         'EpExperimentTypeQcTabComponent':{name:'QC Assay', component:EpExperimentTypeQcTabComponent}
     };
 
-    constructor(private secAdvisor:CreateSecurityAdvisorService,
+    constructor(public secAdvisor:CreateSecurityAdvisorService,
                 private constService:ConstantsService,
                 public expPlatformService: ExperimentPlatformService,
                 private dialogService:DialogsService,private dialog:MatDialog,

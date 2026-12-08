@@ -13,7 +13,7 @@ import {GnomexService} from "../services/gnomex.service";
 import {ExternalRoute} from "./external-routes.module";
 import * as _ from "lodash";
 import {TopicService} from "../services/topic.service";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {AdvancedSearchComponent} from "./advanced_search/advanced-search.component";
 import {AuthenticationService} from "../auth/authentication.service";
 import {PropertyService} from "../services/property.service";
@@ -30,6 +30,7 @@ import {ManageLinksComponent} from "./manageLinks/manage-links.component";
 import {EmailAllUsersComponent} from "../reports/email-all-users.component";
 import {first} from "rxjs/operators";
 import {BrowseDictionaryComponent} from "../configuration/browse-dictionary.component";
+import {environment} from '../../environments/environment';
 
 @Component({
     selector: "gnomex-header",
@@ -135,12 +136,14 @@ import {BrowseDictionaryComponent} from "../configuration/browse-dictionary.comp
 
 export class HeaderComponent implements OnInit, OnDestroy, AfterViewChecked {
 
-    @ViewChild('headerRef', {static: false}) headerRef: ElementRef;
-    @ViewChild('spacerRef', {static: false}) spacerRef: ElementRef;
-    @ViewChild('bottomNonCollapsing', {static: false}) bottomNonCollapsing: ElementRef;
+    @ViewChild('headerRef') headerRef: ElementRef;
+    @ViewChild('spacerRef') spacerRef: ElementRef;
+    @ViewChild('bottomNonCollapsing') bottomNonCollapsing: ElementRef;
 
     options: FormGroup;
     private readonly serviceParams: any;
+
+    currentApplicationVersion = environment.appVersion;
 
     constructor(private authenticationService: AuthenticationService,
                 private progressService: ProgressService,

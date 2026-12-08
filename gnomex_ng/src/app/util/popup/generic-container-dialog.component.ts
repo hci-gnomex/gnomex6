@@ -7,7 +7,7 @@ import {
     OnDestroy,
     ViewChild, ComponentRef, ChangeDetectorRef
 } from "@angular/core";
-import {MatDialogRef, MatDialog, MAT_DIALOG_DATA, DialogPosition} from "@angular/material";
+import { MatDialogRef, MatDialog, MAT_DIALOG_DATA, DialogPosition } from "@angular/material/dialog";
 
 import {Router} from "@angular/router";
 import {GDAction, ActionType} from "../interfaces/generic-dialog-action.model";
@@ -56,7 +56,7 @@ import {ConstantsService} from "../../services/constants.service";
 })
 export class GenericContainerDialogComponent implements OnInit, OnDestroy {
 
-    @ViewChild('topmostLeftmost', {static: false}) topmostLeftmost: ElementRef;
+    @ViewChild('topmostLeftmost') topmostLeftmost: ElementRef;
 
     type = ActionType;
     title:string;

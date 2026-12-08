@@ -1,7 +1,7 @@
 import {
     AfterViewInit,
     Component, ElementRef,
-    EventEmitter,
+    EventEmitter, HostBinding,
     Injector,
     Input,
     OnChanges,
@@ -13,19 +13,19 @@ import {AbstractControl, ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, N
 import {Subscription} from "rxjs";
 import {UtilService} from "../services/util.service";
 import {debounceTime} from "rxjs/operators";
-import {MatSelect} from "@angular/material";
+import { MatSelect } from "@angular/material/select";
 
 @Component({
     selector: "custom-multi-combo-box",
     template: `
-        <div class="full-height full-width flex-container-row align-center" role="group" [attr.aria-label]="placeholder">
+        <div class="full-height full-width flex-container-row align-center" role="group" [attr.aria-label]="fieldName || null">
             <mat-form-field class="flex-grow" [matTooltip]="this.tooltip">
                 <input #input matInput name="customMultiComboBoxFilter" class="ellipsis"
                        (focus)="this.onInputFocus()"
                        autocomplete="off"
                        [placeholder]="this.temporaryPlaceholder ? (this.outerControl.value && this.outerControl.value.length ? '' : this.placeholder) : this.placeholder"
                        [formControl]="this.innerControl"
-                       [attr.aria-label]="placeholder + ' filter'"
+                       [attr.aria-label]="fieldName ? fieldName + ' filter' : 'filter'"
                        role="combobox"
                        aria-haspopup="listbox"
                        [attr.aria-expanded]="isSelectOpen">
@@ -36,7 +36,7 @@ import {MatSelect} from "@angular/material";
                             (openedChange)="this.onOpenedChange($event)"
                             [(ngModel)]="selectedListItems"
                             [compareWith]="compareByID"
-                            [attr.aria-label]="placeholder + ' selection'">
+                            [aria-label]="fieldName ? fieldName + ' selection' : 'selection'">
                     <mat-option *ngFor="let opt of this.loadedOptions" [value]="opt">
                         {{this.displayField ? opt[this.displayField] : opt}}
                     </mat-option>
@@ -56,17 +56,30 @@ import {MatSelect} from "@angular/material";
 })
 
 export class CustomMultiComboBoxComponent implements AfterViewInit, OnChanges, OnDestroy, ControlValueAccessor {
-    @ViewChild("input", {static: false}) inputElement: ElementRef;
-    @ViewChild("select", {static: false}) selectElement: MatSelect;
+    @ViewChild("input") inputElement: ElementRef;
+    @ViewChild("select") selectElement: MatSelect;
 
     @Input() public placeholder: string = "";
     @Input() public temporaryPlaceholder: boolean = false;
     @Input() public tooltip: string = "";
 
-    @Input() private options: any[] = [];
+    // As in custom-combo-box: take aria-label / aria-labelledby written on <custom-multi-combo-box>
+    // (which has no role, so they were ignored there) and name the inner filter box and list with
+    // them. Fields named only that way used to be announced as just "filter" (WCAG 4.1.2).
+    @HostBinding('attr.aria-label') _ariaLabel = null;
+    @Input('aria-label') public ariaLabel: string = "";
+    @HostBinding('attr.aria-labelledby') _ariaLabelledby = null;
+    @Input('aria-labelledby') public ariaLabelledby: string = "";
+
+    /** The field's name: its label's text, else aria-label, else the placeholder. */
+    public get fieldName(): string {
+        return UtilService.labelTextOf(this.ariaLabelledby) || this.ariaLabel || this.placeholder || "";
+    }
+
+    @Input() public options: any[] = [];
     public includeLoadingOption: boolean = true;
     public loadedOptions: any[] = [];
-    private isSelectOpen: boolean = false;
+    public isSelectOpen: boolean = false;
 
     @Input() private valueField: string;
     @Input() private forceEmitObject: boolean = false;

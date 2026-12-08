@@ -1,4 +1,4 @@
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {Component, Inject, OnInit} from "@angular/core";
 import {FormControl} from "@angular/forms";
 import {GnomexService} from "../../services/gnomex.service";
@@ -36,7 +36,7 @@ export class LinkToExperimentDialogComponent extends BaseGenericContainerDialog 
     public gridApi:GridApi;
     private idAnalysis:string;
     private idLab:string;
-    private labList:Array<any> = [];
+    public labList:Array<any> = [];
     public selectedAnalysisToLink:any[] =[];
     public showSpinner:boolean = false;
     public primaryDisable: (action?: GDAction) => boolean;

@@ -8,7 +8,8 @@ import {CreateSecurityAdvisorService} from "../services/create-security-advisor.
 import {ITreeOptions, TreeComponent, TreeModel} from "@circlon/angular-tree-component";
 import {ITreeNode} from "@circlon/angular-tree-component/lib/defs/api";
 import {ColumnApi, GridApi, GridReadyEvent} from "ag-grid-community";
-import {MatDialogConfig, MatSnackBar} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import {AddLedgerEntryComponent} from "./add-ledger-entry.component";
 import {HttpParams} from "@angular/common/http";
 import {AddProductWindowComponent} from "./add-product-window.component";
@@ -78,7 +79,7 @@ export class ProductLedgerComponent implements OnInit {
     public labList: any[];
     public productList: any[];
 
-    @ViewChild(TreeComponent, {static: false}) private treeComponent: TreeComponent;
+    @ViewChild(TreeComponent) private treeComponent: TreeComponent;
     public treeOptions: ITreeOptions;
     public treeNodes: ITreeNode[];
     public selectedProduct: any;

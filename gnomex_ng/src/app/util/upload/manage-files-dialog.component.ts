@@ -1,5 +1,6 @@
 import {Component, ElementRef, Inject, NgZone, OnInit, ViewChild} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogRef, MatTabChangeEvent} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { MatTabChangeEvent } from "@angular/material/tabs";
 import * as _ from "lodash";
 import {ConstantsService} from "../../services/constants.service";
 import {FormBuilder, FormControl, FormGroup} from "@angular/forms";
@@ -72,9 +73,9 @@ export class ManageFilesDialogComponent extends BaseGenericContainerDialog imple
   selectedTabIndex:number = 0;
   showLinkedSampleTab:boolean = false;
 
-  @ViewChild(LinkedSampleFileComponent, {static: false}) private linkedSampleTab: LinkedSampleFileComponent;
-  @ViewChild(OrganizeFilesComponent, {static: false}) private orgFileTab: OrganizeFilesComponent;
-  @ViewChild(UploadFileComponent, {static: false}) private uploadFileTab: UploadFileComponent;
+  @ViewChild(LinkedSampleFileComponent) private linkedSampleTab: LinkedSampleFileComponent;
+  @ViewChild(OrganizeFilesComponent) private orgFileTab: OrganizeFilesComponent;
+  @ViewChild(UploadFileComponent) private uploadFileTab: UploadFileComponent;
   saveSubscription:Subscription;
 
 

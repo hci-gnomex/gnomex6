@@ -8,7 +8,7 @@ import {DateRange} from "../util/date-range-filter.component";
 import {HttpParams} from "@angular/common/http";
 import {ProductsService} from "../services/products.service";
 import {DialogsService, DialogType} from "../util/popup/dialogs.service";
-import {MatSnackBar} from "@angular/material";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import {ITreeOptions, KEYS, TREE_ACTIONS, TreeComponent} from "@circlon/angular-tree-component";
 import {ITreeNode} from "@circlon/angular-tree-component/lib/defs/api";
 import {UserPreferencesService} from "../services/user-preferences.service";
@@ -89,7 +89,7 @@ export class ProductOrdersComponent implements OnInit {
     public labLineItems: any[] = [];
     public productOrderLineItems: any[] = [];
 
-    @ViewChild(TreeComponent, {static: false}) private treeComponent: TreeComponent;
+    @ViewChild(TreeComponent) private treeComponent: TreeComponent;
     public treeOptions: ITreeOptions;
     public productOrderList: ITreeNode[] = [];
     public selectedTreeNode: ITreeNode;
@@ -160,6 +160,9 @@ export class ProductOrdersComponent implements OnInit {
               }
             },
         };
+
+        // Show the user's orders straight away; before, nothing was listed until a filter changed.
+        this.getProductOrderLists();
     }
 
     public dateRangeChange(event: DateRange): void {

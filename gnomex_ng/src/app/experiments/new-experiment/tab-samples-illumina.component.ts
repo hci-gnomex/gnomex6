@@ -1,5 +1,6 @@
 import {Component, ElementRef, Input, OnInit, ViewChild} from "@angular/core";
-import {MatCheckbox, MatDialog, MatDialogConfig} from "@angular/material";
+import { MatCheckbox } from "@angular/material/checkbox";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {AbstractControl, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 
 import {BehaviorSubject, Subscription} from "rxjs";
@@ -63,9 +64,11 @@ import {ImprovedSelectEditor} from "../../util/grid-editors/improved-select.edit
 
 export class TabSamplesIlluminaComponent implements OnInit {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
-    @ViewChild('ccCheckbox', {static: false}) ccCheckbox: MatCheckbox;
-    @ViewChild('fileInput', {static: false}) fileInput: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
+    @ViewChild('ccCheckbox') ccCheckbox: MatCheckbox;
+    @ViewChild('fileInput') fileInput: ElementRef;
+
+    public readonly sampleSheetFileTypes: string = SampleUploadService.SAMPLE_SHEET_FILE_TYPES;
 
     private emToPxConversionRate: number = 13;
 
@@ -2910,6 +2913,8 @@ export class TabSamplesIlluminaComponent implements OnInit {
     }
 
     public upload(): void {
+        // Clear the previous selection so choosing the same (corrected) file again still fires (change).
+        this.fileInput.nativeElement.value = null;
         this.fileInput.nativeElement.click();
     }
 

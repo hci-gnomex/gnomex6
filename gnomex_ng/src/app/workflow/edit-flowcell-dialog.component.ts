@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogConfig, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogConfig, MatDialogRef } from "@angular/material/dialog";
 import {WorkflowService} from "../services/workflow.service";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {TextAlignLeftMiddleRenderer} from "../util/grid-renderers/text-align-left-middle.renderer";
@@ -24,7 +24,7 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 })
 
 export class EditFlowcellDialogComponent extends BaseGenericContainerDialog implements OnInit{
-    private flowCell: any;
+    public flowCell: any;
     private idFlowCell: string;
     public sequenceProtocolsList: any[] = [];
     public flowCellChannels: any[];

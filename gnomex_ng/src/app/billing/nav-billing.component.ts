@@ -14,7 +14,8 @@ import {BillingService} from "../services/billing.service";
 import {DialogsService, DialogType} from "../util/popup/dialogs.service";
 import {ConstantsService} from "../services/constants.service";
 import {PropertyService} from "../services/property.service";
-import {MatCheckboxChange, MatDialogConfig} from "@angular/material";
+import { MatCheckboxChange } from "@angular/material/checkbox";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {
     CellValueChangedEvent,
     GridApi,
@@ -87,12 +88,12 @@ import {TreeOptions} from "@circlon/angular-tree-component/lib/models/tree-optio
 
 export class NavBillingComponent implements OnInit, OnDestroy {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
     private emToPxConversionRate: number = 13;
 
     private lastFilterEvent: BillingFilterEvent = null;
 
-    @ViewChild(TreeComponent, {static: false})
+    @ViewChild(TreeComponent)
     private billingItemsTreeComponent: TreeComponent;
     public billingItemsTreeOptions: ITreeOptions;
     public billingItemsTreeNodes: ITreeNode[] = [];
@@ -1442,7 +1443,7 @@ export class NavBillingComponent implements OnInit, OnDestroy {
         }
     }
 
-    private refreshPricingGrid(): void {
+    public refreshPricingGrid(): void {
         this.priceTreeGridData = [];
         this.selectedPriceTreeGridItem = null;
 

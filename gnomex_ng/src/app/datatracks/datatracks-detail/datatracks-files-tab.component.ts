@@ -45,7 +45,7 @@ import {FormControl} from "@angular/forms";
 })
 export class DatatracksFilesTabComponent implements OnInit {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
     private emToPxConversionRate: number = 13;
 
@@ -57,7 +57,7 @@ export class DatatracksFilesTabComponent implements OnInit {
     public canWrite: boolean = false;
 
     public filesToRemove: FormControl = new FormControl([]);
-    private selectedFiles: any[] = [];
+    public selectedFiles: any[] = [];
 
     constructor(public constantsService: ConstantsService,
                 private dialogsService: DialogsService,

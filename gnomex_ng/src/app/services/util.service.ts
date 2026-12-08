@@ -99,6 +99,22 @@ export class UtilService {
         }
     }
 
+    /**
+     * The visible text of the label(s) an aria-labelledby value points at, e.g. "Analysis Group" for
+     * aria-labelledby="analysis-group-label", without a trailing ":" or "*". "" when none is found.
+     */
+    public static labelTextOf(ariaLabelledby: string): string {
+        if (!ariaLabelledby) {
+            return "";
+        }
+        return ariaLabelledby.split(/\s+/)
+            .map((id: string) => document.getElementById(id))
+            .filter((label: HTMLElement) => !!label)
+            .map((label: HTMLElement) => label.textContent.replace(/\s+/g, " ").trim())
+            .join(" ")
+            .replace(/[\s:*]+$/, "");
+    }
+
     public static getSubStr(strItem: string, length: number, fromIndex?: number): string {
          return strItem.length > length ? strItem.substr(fromIndex ? fromIndex : 0, length) + "..." : strItem;
     }

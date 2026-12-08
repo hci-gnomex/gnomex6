@@ -1,5 +1,5 @@
 import {ChangeDetectorRef, ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogConfig, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogConfig, MatDialogRef } from "@angular/material/dialog";
 import {TreeKeyboardMoveService} from "./accessibility/tree-keyboard-move.service";
 import {AriaAnnouncerService} from "./accessibility/aria-announcer.service";
 import {ConstantsService} from "../services/constants.service";
@@ -20,7 +20,7 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 @Component({
     template: `
         <div class="full-height full-width flex-container-col" role="dialog" aria-label="Download files">
-            <div class="full-height full-width flex-container-col padded" role="main">
+            <div class="full-height full-width flex-container-col padded">
                 <div class="flex-container-row align-center justify-space-between">
                     <label id="download-instructions">
                         Drag files or folders that you want to download. Hold CTRL or SHIFT key to select multiple.
@@ -196,6 +196,7 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
         }
         /*tree-root.tree-viewport {*/
         /*height: 93%;*/
+
         /*}*/
         tree-viewport {
             height: 93%;
@@ -356,8 +357,8 @@ setTimeout(() => {
                 });
             }
 });
- }
-    }
+ } // this.securityAdvisor.isGuest
+    } // ngOnInit
 
     ngOnDestroy(): void {
         this.utilService.removeChangeDetectorRef(this.changeDetector);
@@ -571,11 +572,11 @@ setTimeout(() => {
 
     public onDropInDownload(event: any): void {
         setTimeout(() => {
-        this.changeDetector.markForCheck();
-        this.moveNode(this.filesToDownloadTreeComponent.treeModel, null, event, {from: this.availableFilesTreeComponent, to: this.filesToDownloadTreeComponent});
+          this.changeDetector.markForCheck();
+          this.moveNode(this.filesToDownloadTreeComponent.treeModel, null, event, {from: this.availableFilesTreeComponent, to: this.filesToDownloadTreeComponent});
 
-});
-}
+        });
+  }
 
     public onRemoveFromDownload(event: any): void {
         if (this.treeMostRecentlySelectedFrom === this.filesToDownloadTreeComponent.treeModel) {
@@ -610,10 +611,6 @@ setTimeout(() => {
 
     public download(): void {
         let files: any[] = this.gatherFilesToDownload();
-
-// ************************************************ remove *******************************************
-//        this.filesToDownloadSize = 20000000000;
-// ************************************************ remove *******************************************
 
         // too big?
         if (this.filesToDownloadSize > this.maxsize) {

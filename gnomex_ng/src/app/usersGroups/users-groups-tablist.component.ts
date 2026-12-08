@@ -7,7 +7,8 @@ import {
     ViewChild,
 } from "@angular/core";
 import {FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
-import {MatDialogConfig, MatSnackBar, MatSnackBarConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
+import { MatSnackBar, MatSnackBarConfig } from "@angular/material/snack-bar";
 
 import {GridOptions} from "ag-grid-community/main";
 import {ColDef, GridApi, GridReadyEvent, RowSelectedEvent, RowNode} from "ag-grid-community";
@@ -117,9 +118,9 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 })
 export class UsersGroupsTablistComponent implements AfterViewChecked, OnInit, OnDestroy {
 
-    @ViewChild("billingAccountTab", {static: false}) billingAccountTab: BillingAccountTabComponent;
-    @ViewChild("billingAdminTab", {static: false}) billingAdminTab: BillingAdminTabComponent;
-    @ViewChild("membershipTab", {static: false}) membershipTab: MembershipTabComponent;
+    @ViewChild("billingAccountTab") billingAccountTab: BillingAccountTabComponent;
+    @ViewChild("billingAdminTab") billingAdminTab: BillingAdminTabComponent;
+    @ViewChild("membershipTab") membershipTab: MembershipTabComponent;
 
     private readonly DUMMY_UNID: string = "u0000000";
     private readonly DUMMY_USERNAME: string = "_";
@@ -179,25 +180,25 @@ export class UsersGroupsTablistComponent implements AfterViewChecked, OnInit, On
     public institutionToRemove: any = null;
     private institutionsChanged: boolean = false;
 
-    private columnDefs;
+    public columnDefs;
     private labColumnDefs;
     private collColumnDefs;
     private manColumnDefs;
-    private groupsColumnDefs;
+    public groupsColumnDefs;
     private getAppUserListSubscription: Subscription;
     private getGroupListSubscription: Subscription;
     public rowData:Array<any> =[];
-    private gridOptions:GridOptions = {};
+    public gridOptions:GridOptions = {};
     private labGridOptions:GridOptions = {};
     private collGridOptions:GridOptions = {};
     private manGridOptions:GridOptions = {};
-    private groupsGridOptions:GridOptions = {};
-    private rowSelection;
+    public groupsGridOptions:GridOptions = {};
+    public rowSelection;
     private idAppUser;
     private idLab;
     private appUser: any;
     private idCoreFacility: string;
-    private groupsData: any[] = [];
+    public groupsData: any[] = [];
     public labs: any[] = [];
     public collaboratingLabs: any[] = [];
     public managingLabs: any[] = [];
@@ -208,8 +209,8 @@ export class UsersGroupsTablistComponent implements AfterViewChecked, OnInit, On
     public isGroupsTab: boolean = false;
     private userForm: FormGroup;
     private groupForm: FormGroup;
-    private selectedUser: any = "";
-    private selectedGroup: any = "";
+    public selectedUser: any = "";
+    public selectedGroup: any = "";
     private isActive: boolean;
     public codeUserPermissionKind: string;
     public coreFacilitiesICanSubmitTo: any[];
@@ -224,8 +225,8 @@ export class UsersGroupsTablistComponent implements AfterViewChecked, OnInit, On
     public externalGroup: boolean = false;
     public groupFormDirty: boolean = false;
     public groupFormValid: boolean = false;
-    private userLabel: string;
-    private groupLabel: string;
+    public userLabel: string;
+    public groupLabel: string;
 
     public passwordFC: FormControl;
     public passwordConfirmFC: FormControl;

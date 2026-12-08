@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {BillingService} from "../services/billing.service";
 import {DialogsService} from "../util/popup/dialogs.service";
 import {DictionaryService} from "../services/dictionary.service";
@@ -25,8 +25,8 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 export class PriceCategoryViewComponent extends BaseGenericContainerDialog implements OnInit {
 
     private allSteps: any[];
-    private allChargeKinds: any[];
-    private allFilterTypes: any[];
+    public allChargeKinds: any[];
+    public allFilterTypes: any[];
 
     public innerTitle: string = "Price Category";
     public form: FormGroup;

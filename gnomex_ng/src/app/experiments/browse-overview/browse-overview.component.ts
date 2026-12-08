@@ -5,7 +5,7 @@ import {TabContainer} from "../../util/tabs/tab-container.component";
 import {ConstantsService} from "../../services/constants.service";
 import {DictionaryService} from "../../services/dictionary.service";
 import {Subscription} from "rxjs";
-import {MatTabChangeEvent, MatTabGroup} from "@angular/material";
+import { MatTabChangeEvent, MatTabGroup } from "@angular/material/tabs";
 import {CreateSecurityAdvisorService} from "../../services/create-security-advisor.service";
 import {UserPreferencesService} from "../../services/user-preferences.service";
 import {HttpParams} from "@angular/common/http";
@@ -16,7 +16,7 @@ import {DialogsService} from "../../util/popup/dialogs.service";
 
 @Component({
     template: `
-        <div class="flex-container-col full-height full-width" role="main" aria-label="Browse Overview">
+        <div class="flex-container-col full-height full-width" role="region" aria-label="Browse Overview">
             <div class="flex-container-row justify-space-between align-center" role="banner">
                 <div role="heading" aria-level="1" aria-live="polite">
                     {{ nodeTitle}} &nbsp;&nbsp;&nbsp;&nbsp; {{ "(" + this.experimentsService.experimentList.length + " Experiments)"}}

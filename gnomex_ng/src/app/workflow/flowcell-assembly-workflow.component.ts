@@ -1,6 +1,6 @@
 import {Component, ElementRef, OnInit, ViewChild} from "@angular/core";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {HttpParams} from "@angular/common/http";
 
 import {GridApi, GridSizeChangedEvent} from "ag-grid-community";
@@ -68,9 +68,9 @@ import {UtilService} from "../services/util.service";
 })
 
 export class FlowcellAssemblyWorkflowComponent implements OnInit {
-    @ViewChild("labInput", {static: false}) labInput: ElementRef;
-    @ViewChild('oneEmWidth1', {static: false}) oneEmWidth1: ElementRef;
-    @ViewChild('oneEmWidth2', {static: false}) oneEmWidth2: ElementRef;
+    @ViewChild("labInput") labInput: ElementRef;
+    @ViewChild('oneEmWidth1') oneEmWidth1: ElementRef;
+    @ViewChild('oneEmWidth2') oneEmWidth2: ElementRef;
 
     private emToPxConversionRate1: number = 13;
     private emToPxConversionRate2: number = 13;
@@ -294,18 +294,18 @@ export class FlowcellAssemblyWorkflowComponent implements OnInit {
     public instrumentList: any[] = [];
 
     private barCodes: any[] = [];
-    private sequenceProtocolsList: any[] = [];
+    public sequenceProtocolsList: any[] = [];
     private experimentTypes: any[];
     private lanes: any[] = [];
-    private selectedSeqlanes: any[] = [];
+    public selectedSeqlanes: any[] = [];
     private workItemList: any[] = [];
 
-    private searchText: string;
+    public searchText: string;
 
     private multiExperimentTypeWarningIsOpen: boolean = false;
     private seqProtocolInactiveWarningIsOpen: boolean = false;
     private redrawRequested: boolean = false;
-    private showSpinner: boolean = false;
+    public showSpinner: boolean = false;
 
     public allFG: FormGroup;
 

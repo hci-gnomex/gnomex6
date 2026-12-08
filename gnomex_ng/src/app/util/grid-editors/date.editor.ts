@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, ElementRef, ViewChild} from "@angular/core";
 
 import { ICellEditorAngularComp } from "ag-grid-angular";
-import { MatDatepicker } from "@angular/material";
+import { MatDatepicker } from "@angular/material/datepicker";
 
 import {DateRenderer} from "../grid-renderers/date.renderer";
 import { DateParserComponent } from "../parsers/date-parser.component";
@@ -62,7 +62,7 @@ import {DialogsService} from "../popup/dialogs.service";
 })
 export class DateEditor implements AfterViewInit, ICellEditorAngularComp {
 
-	@ViewChild('picker', {static: false}) picker: MatDatepicker<Date>;
+	@ViewChild('picker') picker: MatDatepicker<Date>;
 
 	params: any;
 	value: string;

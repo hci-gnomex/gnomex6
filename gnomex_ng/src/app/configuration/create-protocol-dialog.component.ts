@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {DictionaryService} from "../services/dictionary.service";
 import {ProtocolService} from "../services/protocol.service";
 import {BaseGenericContainerDialog} from "../util/popup/base-generic-container-dialog";
@@ -33,9 +33,9 @@ import {BaseGenericContainerDialog} from "../util/popup/base-generic-container-d
 })
 export class CreateProtocolDialogComponent extends BaseGenericContainerDialog implements OnInit {
 
-    protected protocolName: string = '';
+    public protocolName: string = '';
 
-    protected protocolClassName: string = '';
+    public protocolClassName: string = '';
     protected selectedIdAnalysisType: string = '';
 
     protected selectedExperimentPlatformCodeRequestCategory: string = '';

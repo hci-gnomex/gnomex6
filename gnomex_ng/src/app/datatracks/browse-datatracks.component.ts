@@ -16,7 +16,7 @@ import {ITreeNode} from "@circlon/angular-tree-component/lib/defs/api";
 import {LabListService} from "../services/lab-list.service";
 import {DataTrackService} from "../services/data-track.service";
 import {MoveDataTrackComponent} from "./move-datatrack.component";
-import {MatDialog, MatDialogConfig} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {MoveToDialogComponent, MoveToDialogResult, MoveToTarget} from "../util/move-to-dialog/move-to-dialog.component";
 import * as _ from "lodash";
 import {GnomexService} from "../services/gnomex.service";
@@ -73,7 +73,7 @@ import {AriaAnnouncerService} from "../util/accessibility/aria-announcer.service
 
 export class BrowseDatatracksComponent implements OnInit, OnDestroy, AfterViewInit {
 
-  @ViewChild("datatracksTree", {static: false}) treeComponent: TreeComponent;
+  @ViewChild("datatracksTree") treeComponent: TreeComponent;
   @Output() selItem: EventEmitter<ITreeNode> = new EventEmitter();
   private navInitSubscription: Subscription;
 
@@ -142,6 +142,12 @@ export class BrowseDatatracksComponent implements OnInit, OnDestroy, AfterViewIn
     let idName: string = null;
 
     if (this.navService.navMode === NavigationService.URL) {
+      // The page was opened from a link (e.g. ?dataTrackNumber=DT123): read the ids from the route.
+      const activatedRoute = this.navService.getChildActivateRoute(this.route);
+      if (activatedRoute) {
+        this.paramMap = activatedRoute.snapshot.paramMap;
+        this.qParamMap = activatedRoute.snapshot.queryParamMap;
+      }
       const lastSeg = this.navService.getLastRouteSegment();
 
       if (lastSeg === DataTrackService.ORGANISM) {
@@ -353,6 +359,9 @@ export class BrowseDatatracksComponent implements OnInit, OnDestroy, AfterViewIn
    * fires once per refresh cycle.
    */
   treeUpdateData(event) {
+    // The list arrives long after init (up to a minute), so this is when a linked item can be selected.
+    this.trySelectNodeFromState();
+
     const sel = this.datatracksService.activeNodeToSelect;
     if (sel) {
       const node = UtilService.findTreeNode(this.treeModel, sel.attribute, sel.value);

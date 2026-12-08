@@ -22,7 +22,7 @@ import {first} from "rxjs/operators";
 import {ITreeNode} from "@circlon/angular-tree-component/lib/defs/api";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {TabChangeEvent} from "../tabs/index";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {NameFileDialogComponent} from "./name-file-dialog.component";
 import {FileService} from "../../services/file.service";
 import {IFileParams} from "../interfaces/file-params.model";
@@ -69,7 +69,7 @@ import {ActionType} from "../interfaces/generic-dialog-action.model";
 })
 export class LinkedSampleFileComponent implements OnInit, AfterViewInit {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
     private emToPxConversionRate: number = 13;
 
@@ -114,7 +114,7 @@ export class LinkedSampleFileComponent implements OnInit, AfterViewInit {
     };
 
 
-    @ViewChild('experimentFileTree', {static: false})
+    @ViewChild('experimentFileTree')
     private experimentFileTree: TreeComponent;
 
     @Output() closeDialog = new EventEmitter<TabChangeEvent>();
@@ -762,7 +762,7 @@ export class LinkedSampleFileComponent implements OnInit, AfterViewInit {
         }
     }
 
-    private requestSave():void{
+    public requestSave():void{
         this.fileService.emitSaveManageFiles();
     }
 

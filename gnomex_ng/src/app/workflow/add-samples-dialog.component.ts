@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {WorkflowService} from "../services/workflow.service";
 import {HttpParams} from "@angular/common/http";
 import {DictionaryService} from "../services/dictionary.service";
@@ -91,7 +91,7 @@ export class AddSamplesDialogComponent extends BaseGenericContainerDialog implem
 
 
 
-    private columnDefs:any[] = [
+    public columnDefs:any[] = [
         {headerName:"ID", field: "number", width: 150, editable:false },
         {headerName:"Sample Name", field: "sampleName", width: 150, editable:false },
         {headerName:"Sample ID", field: "sampleNumber", width: 125, editable:false },

@@ -1,6 +1,6 @@
 import {Component, ElementRef, Inject, OnInit, ViewChild} from "@angular/core";
 import {WorkflowService} from "../services/workflow.service";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {GnomexService} from "../services/gnomex.service";
 import {GridApi, GridSizeChangedEvent} from "ag-grid-community";
 import {DictionaryService} from "../services/dictionary.service";
@@ -43,7 +43,7 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 
 export class FlowcellWorkflowComponent implements OnInit {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
     private emToPxConversionRate: number = 13;
 
@@ -107,11 +107,11 @@ export class FlowcellWorkflowComponent implements OnInit {
     }
 
 
-    private workItemList: any[] = [];
+    public workItemList: any[] = [];
     private sequenceProtocolsList: any[] = [];
     private changedRowMap: Map<string, any> = new Map<string, any>();
     public label:string = "Flow Cells";
-    private searchText: string;
+    public searchText: string;
     private dirty: boolean = false;
     private gridApi:GridApi;
     public filterForm: FormGroup;

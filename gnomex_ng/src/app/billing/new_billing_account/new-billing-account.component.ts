@@ -1,7 +1,8 @@
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {HttpParams} from "@angular/common/http";
 import {FormBuilder, FormControl, FormGroup, FormGroupDirective, NgForm, Validators} from "@angular/forms";
-import {MatDialogRef, MatDialog, ErrorStateMatcher, MatDialogConfig, MAT_DIALOG_DATA } from "@angular/material";
+import { ErrorStateMatcher } from "@angular/material/core";
+import { MatDialogRef, MatDialog, MatDialogConfig, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import {Router} from "@angular/router";
 import {Subscription} from "rxjs";
 
@@ -646,13 +647,15 @@ export class NewBillingAccountComponent extends BaseGenericContainerDialog imple
 
 			this.formGroup.get("lab").setValue(null);
 
-			for (let lab of this.labList) {
-				if (lab.idLab === this._rowData.idLab) {
-					this.formGroup.get("lab").setValue(lab);
-					this.onLabLoad(lab);
-					break;
+			setTimeout(() => {
+				for (let lab of this.labList) {
+					if (lab.idLab === this._rowData.idLab) {
+						this.formGroup.get("lab").setValue(lab);
+						this.onLabLoad(lab);
+						break;
+					}
 				}
-			}
+			});
 
 			// This timeout is important to the sorting of the Core Facility list, for some reason.
 			setTimeout(() => {
@@ -668,7 +671,7 @@ export class NewBillingAccountComponent extends BaseGenericContainerDialog imple
 		});
 	}
 
-	private onLabLoad(lab: any): void {
+	private onLabLoad(lab: any): void {           //***********************
 		let coreFacilityApplicable: any[] = [];
 
 		if (lab && lab.coreFacilities) {
@@ -1560,7 +1563,7 @@ export class NewBillingAccountComponent extends BaseGenericContainerDialog imple
 		this.handleConditionalValidators();
 	}
 
-	private onLabListSelection(event: any): void {
+	public onLabListSelection(event: any): void {
 		let coreFacilityApplicable: any[] = [];
 
 		if (event && event.coreFacilities) {
@@ -1617,7 +1620,7 @@ export class NewBillingAccountComponent extends BaseGenericContainerDialog imple
 		}
 	}
 
-	private onCoreFacilitiesSelected(): void {
+	public onCoreFacilitiesSelected(): void {
 		this.showFundingAgencies = false;
 		if (this.selectedCoreFacilities.length) {
 			// Look through for core facilities which use funding agencies, if there are any, show that dropdown

@@ -18,7 +18,7 @@ import * as _ from "lodash";
 import {Subscription} from "rxjs";
 import {ActivatedRoute, NavigationEnd, NavigationExtras, ParamMap, Router} from "@angular/router";
 import {AnalysisService} from "../services/analysis.service";
-import {MatDialog, MatDialogConfig} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {DeleteAnalysisComponent} from "./delete-analysis.component";
 import {ITreeNode} from "@circlon/angular-tree-component/lib/defs/api";
 import {LabListService} from "../services/lab-list.service";
@@ -93,7 +93,7 @@ import {MoveToDialogComponent, MoveToDialogResult, MoveToTarget} from "../util/m
 
 export class BrowseAnalysisComponent implements OnInit, OnDestroy, AfterViewInit {
 
-    @ViewChild("analysisTree", {static: false}) treeComponent: TreeComponent;
+    @ViewChild("analysisTree") treeComponent: TreeComponent;
     public treeHasDomFocus = false;
 
     public readonly DRAG_AND_DROP_HINT: string =
@@ -721,7 +721,15 @@ export class BrowseAnalysisComponent implements OnInit, OnDestroy, AfterViewInit
           navExtras.queryParamsHandling = 'merge';
 
           this.dialogsService.startDefaultSpinnerDialog();
-          this.router.navigate(navArray,navExtras);
+          // The opened page stops the spinner. If it never opens (e.g. the server refuses the
+          // analysis group and the error has been shown), stop it here or it blocks the page.
+          this.router.navigate(navArray, navExtras).then((navigated: boolean) => {
+              if (!navigated) {
+                  this.dialogsService.stopAllSpinnerDialogs();
+              }
+          }, () => {
+              this.dialogsService.stopAllSpinnerDialogs();
+          });
       }else{
           this.navService.emitResetNavModeSubject("detail");
           this.navService.emitResetNavModeSubject("overview");

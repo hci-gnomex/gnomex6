@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from "@angular/core";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {BillingPeriod} from "./billing-period-selector.component";
 
 @Component({
@@ -31,8 +31,8 @@ export class BillingPeriodSelectorPopupComponent implements OnInit {
     public billingPeriodList: BillingPeriod[];
     public currentBillingPeriods: BillingPeriod[] = [];
     public currentYear: number;
-    private minYear: number;
-    private maxYear: number;
+    public minYear: number;
+    public maxYear: number;
 
     constructor(private dialogRef: MatDialogRef<BillingPeriodSelectorPopupComponent>,
                 @Inject(MAT_DIALOG_DATA) private data: any) {

@@ -1,7 +1,7 @@
 import {Component, Input, OnDestroy, ViewChild} from "@angular/core";
 
 import { ICellEditorAngularComp } from "ag-grid-angular";
-import {MatDialog, MatDialogConfig, MatDialogRef} from "@angular/material";
+import { MatDialog, MatDialogConfig, MatDialogRef } from "@angular/material/dialog";
 import {MultipleSelectDialogComponent} from "./popups/multiple-select-dialog.component";
 import {UrlAnnotDialogComponent} from "./popups/url-annot-dialog.component";
 import * as _ from "lodash";
@@ -34,7 +34,7 @@ import {UrlAnnotRenderer} from "../grid-renderers/url-annot-renderer";
     optionsDisplayField: string;
     gridValueField: string;
     uniqueColumn: any;
-    @ViewChild("urlRenderer", {static: false}) urlAnnotRenderer: UrlAnnotRenderer;
+    @ViewChild("urlRenderer") urlAnnotRenderer: UrlAnnotRenderer;
 
     constructor(private dialog: MatDialog) { }
 

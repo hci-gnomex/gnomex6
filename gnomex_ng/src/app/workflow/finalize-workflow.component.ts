@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from "@angular/core";
 import {WorkflowService} from "../services/workflow.service";
-import {MatDialog} from "@angular/material";
+import { MatDialog } from "@angular/material/dialog";
 import {GnomexService} from "../services/gnomex.service";
 import {GridApi, GridSizeChangedEvent} from "ag-grid-community";
 import {DictionaryService} from "../services/dictionary.service";
@@ -52,15 +52,15 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 })
 export class FinalizeWorkflowComponent implements OnInit, AfterViewInit {
 
-    @ViewChild("growToMatch", {static: false})   growToMatch:   ElementRef;
-    @ViewChild("heightToMatch", {static: false}) heightToMatch: ElementRef;
-    @ViewChild('oneEmWidth1', {static: false}) oneEmWidth1: ElementRef;
-    @ViewChild('oneEmWidth2', {static: false}) oneEmWidth2: ElementRef;
+    @ViewChild("growToMatch")   growToMatch:   ElementRef;
+    @ViewChild("heightToMatch") heightToMatch: ElementRef;
+    @ViewChild('oneEmWidth1') oneEmWidth1: ElementRef;
+    @ViewChild('oneEmWidth2') oneEmWidth2: ElementRef;
 
     private emToPxConversionRate1: number = 13;
     private emToPxConversionRate2: number = 13;
 
-    private label = "Illumina Finalize Flow Cell";
+    public label = "Illumina Finalize Flow Cell";
 
 
     private get detailColumnDefs(): any[] {
@@ -221,20 +221,20 @@ export class FinalizeWorkflowComponent implements OnInit, AfterViewInit {
     private lanes: any[] = [];
     private sequenceProtocolsList: any[] = [];
     private workItemList: any[] = [];
-    private workingWorkItemList: any[] = [];
+    public workingWorkItemList: any[] = [];
     private pipelineProtoList: any[] = [];
 
     private flowCell: any;
     private originalProtocol: any;
 
-    private assmFlowCellNumber: number;
+    public assmFlowCellNumber: number;
 
     // private hideFCConcen: boolean = true;
-    private showSpinner: boolean = false;
+    public showSpinner: boolean = false;
 
     private codeSequencingPlatform: string;
-    private flowCellNumber: string;
-    private flowCellRunFolder: string;
+    public flowCellNumber: string;
+    public flowCellRunFolder: string;
     private idFlowCell: string;
 
     private selectionGridApi: GridApi;
@@ -771,7 +771,7 @@ export class FinalizeWorkflowComponent implements OnInit, AfterViewInit {
         return (uniqueBaseCount >= 3);
     }
 
-    private createFlowCellFileName(): void {
+    public createFlowCellFileName(): void {
         let runFolder: string = '';
         if(this.barcodeFC.value
             && this.runFC.value

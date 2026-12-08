@@ -1,7 +1,7 @@
 import {Component, ElementRef, Input, OnDestroy, ViewChild} from "@angular/core";
 import {HttpParams} from "@angular/common/http";
 import {FormBuilder, FormGroup} from "@angular/forms";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 
 import {GridApi} from "ag-grid-community";
 
@@ -46,7 +46,7 @@ import {HttpUriEncodingCodec} from "../../services/interceptors/http-uri-encodin
 })
 
 export class TabAnnotationViewComponent implements OnDestroy {
-    @ViewChild("customAnnotInput", {static: false}) customAnnotInput: ElementRef;
+    @ViewChild("customAnnotInput") customAnnotInput: ElementRef;
 
     @Input("experiment") set experiment(value: Experiment) {
         this._experiment = value;

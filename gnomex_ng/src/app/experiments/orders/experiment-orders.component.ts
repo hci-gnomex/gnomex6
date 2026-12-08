@@ -14,7 +14,7 @@ import {DialogsService} from "../../util/popup/dialogs.service";
 import {DictionaryService} from "../../services/dictionary.service";
 import {ExperimentsService} from "../experiments.service";
 import {PropertyService} from "../../services/property.service";
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {LinkButtonRenderer} from "../../util/grid-renderers/link-button.renderer";
 import {GnomexService} from "../../services/gnomex.service";
 import {HttpParams} from "@angular/common/http";
@@ -114,12 +114,12 @@ import {ActionType} from "../../util/interfaces/generic-dialog-action.model";
 })
 export class ExperimentOrdersComponent implements OnInit, AfterViewInit, OnDestroy {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
-    protected gridApi;
+    public gridApi;
     protected gridColumnApi;
 
-    protected experiments: any[] = [];
+    public experiments: any[] = [];
 
 	private messageSubscription: Subscription;
 	private experimentsSubscription: Subscription;
@@ -130,9 +130,9 @@ export class ExperimentOrdersComponent implements OnInit, AfterViewInit, OnDestr
 	private selectedIdRequests: string[];
 	private changeStatusResponsesReceived: number;
 
-	private enableChanges: boolean = false;
+	public enableChanges: boolean = false;
 
-    private changeStatus: string;
+    public changeStatus: string;
 
     private requestCategories: any[] = [];
 
@@ -142,7 +142,7 @@ export class ExperimentOrdersComponent implements OnInit, AfterViewInit, OnDestr
 
     private emToPxConversionRate: number = 1;
 
-	private dropdownChoices: any[] = [
+	public dropdownChoices: any[] = [
 		{value: "COMPLETE", label: "COMPLETE"},
 		{value: "FAILED", label: "FAILED"},
 		{value: "NEW", label: "NEW"},

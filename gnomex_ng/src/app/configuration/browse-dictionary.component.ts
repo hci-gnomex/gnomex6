@@ -8,7 +8,7 @@ import {DialogsService} from "../util/popup/dialogs.service";
 import {DateFilter, GridReadyEvent, NumberFilter, SelectionChangedEvent} from "ag-grid-community";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {HttpParams} from "@angular/common/http";
-import {ValueGetterParams} from "ag-grid-community/src/ts/entities/colDef";
+import {ValueGetterParams} from "ag-grid-community";
 import {IGnomexErrorResponse} from "../util/interfaces/gnomex-error.response.model";
 import {UtilService} from "../services/util.service";
 import {CreateSecurityAdvisorService} from "../services/create-security-advisor.service";
@@ -219,7 +219,7 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 
 export class BrowseDictionaryComponent extends BaseGenericContainerDialog implements OnInit, OnDestroy {
 
-    @ViewChild("treeComponent", {static: false}) private treeComponent: TreeComponent;
+    @ViewChild("treeComponent") private treeComponent: TreeComponent;
     public treeOptions: ITreeOptions = {
         displayField: "display",
         childrenField: "DictionaryEntry",
@@ -250,7 +250,7 @@ export class BrowseDictionaryComponent extends BaseGenericContainerDialog implem
     public visibleEntryFields: any[] = [];
     public showSpinner: boolean = false;
     public primaryDisable: (action?: GDAction) => boolean;
-    private isDialog: boolean = false;
+    public isDialog: boolean = false;
     private preSelectedDictionary: any[] = [];
     private preSelectedEntry: string = "";
 

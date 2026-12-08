@@ -14,16 +14,17 @@ import {ViewerLinkRenderer} from "../../util/grid-renderers/viewer-link.renderer
 import {DataTrackService} from "../../services/data-track.service";
 import {HttpParams} from "@angular/common/http";
 import {ManageFilesDialogComponent} from "../../util/upload/manage-files-dialog.component";
-import {MatDialog, MatDialogConfig} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {FormGroup} from "@angular/forms";
 import {FileService} from "../../services/file.service";
-import {Subscription} from "rxjs";
+import {of, Subscription} from "rxjs";
 import {DownloadFilesComponent} from "../../util/download-files.component";
 import {IGnomexErrorResponse} from "../../util/interfaces/gnomex-error.response.model";
 import {PropertyService} from "../../services/property.service";
 import {DictionaryService} from "../../services/dictionary.service";
 import {UtilService} from "../../services/util.service";
 import {HttpUriEncodingCodec} from "../../services/interceptors/http-uri-encoding-codec";
+import {DOCUMENT} from "@angular/common";
 
 @Component({
     selector: 'analysis-files-tab',
@@ -38,7 +39,7 @@ import {HttpUriEncodingCodec} from "../../services/interceptors/http-uri-encodin
                         aria-label="FDT upload command line">
                     <img [src]="this.constantsService.ICON_UPLOAD_LARGE" class="icon" alt="" aria-hidden="true">FDT Upload Command Line
                 </button>
-                <button mat-button class="minimize" *ngIf="isFDTSupported" (click)="this.handleFDTUploadFiles()" [disabled]="!this.canUpdate"
+                <button mat-button class="minimize" *ngIf="isFDTSupported" (click)="this.handleFDTUploadFiles()" [disabled]="true"
                         aria-label="FDT upload files">
                     <img [src]="this.constantsService.ICON_UPLOAD_LARGE" class="icon" alt="" aria-hidden="true">FDT Upload Files
                 </button>
@@ -93,7 +94,8 @@ export class AnalysisFilesTabComponent implements OnInit, OnDestroy {
                 private dialogsService: DialogsService,
                 private dataTrackService: DataTrackService,
                 private propertyService: PropertyService,
-                private dialog:MatDialog) {
+                private dialog:MatDialog,
+                @Inject(DOCUMENT) private document: Document) {
     }
 
     ngOnInit() {
@@ -154,13 +156,13 @@ export class AnalysisFilesTabComponent implements OnInit, OnDestroy {
                 }
             },
             {
-                headerName: "IOBIO",
-                field: "BAMIOBIOViewer",
+                headerName: "CARTOSCOPE",
+                field: "CARTOSCOPEViewer",
                 width: 90,
                 cellRendererFramework: ViewerLinkRenderer,
                 cellRendererParams: {
-                    icon: this.constantsService.ICON_IOBIO,
-                    clickFunction: this.makeIOBIOLink
+                    icon: this.constantsService.ICON_CARTOSCOPE,
+                    clickFunction: this.getMakeCartOScopeLinksServlet
                 }
             },
             {
@@ -307,18 +309,29 @@ export class AnalysisFilesTabComponent implements OnInit, OnDestroy {
         });
     }
 
-    private makeIOBIOLink: (data: any) => void = (data: any) => {
+    public getMakeCartOScopeLinksServlet: (data: any) => void = (data: any) => {
         let params: HttpParams = new HttpParams({encoder: new HttpUriEncodingCodec()})
-            .set("requestType", "IOBIO")
-            .set("pathName", data.fileName);
-        this.dataTrackService.makeIOBIOLink(params).subscribe((result: any) => {
-            if (result && result.urlsToLink) {
-                window.open(result.urlsToLink, "_blank");
-            }
-        },(err:IGnomexErrorResponse) =>{
-            this.handleBackendLinkError(err.gError);
-        });
-    }
+            .set("requestType", "CARTOSCOPE")
+            .set("catalogPath", data.fileName);
+        // This does not work on localhost since the back-end is hard-coded for a linux environment
+        // This workaround hopefully works but it cannot be tested until release
+        /*
+        let params: HttpParams = new HttpParams()
+            .set("emailAddress", emailAddress)
+            .set("showCommandLineInstructions", showCommandLineInstructions ? "Y" : "N");
+        return this.httpClient.get("/gnomex/FastDataTransferDownloadAnalysisServlet.gx", {params: params});
+        */
+
+        let url: string = this.document.location.href;
+        url = url.substring(0, url.indexOf("/gnomex") + 7);
+        url += "/MakeCartOScopeLinks.gx";
+        url += "?requestType=" + "CARTOSCOPE";
+        url += "&catalogPath=" + data.fileName;
+        window.open(url, "_blank");
+
+        return of({result: "SUCCESS"});
+    };
+
 
     private makeGENELink: (data: any) => void = (data: any) => {
         let params: HttpParams = new HttpParams({encoder: new HttpUriEncodingCodec()})

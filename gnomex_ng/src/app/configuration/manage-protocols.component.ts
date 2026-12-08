@@ -1,5 +1,5 @@
 import {Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {MatDialogConfig} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
 import {ActivatedRoute, Router} from "@angular/router";
 
 import {ITreeOptions, TreeComponent, TreeModel} from "@circlon/angular-tree-component";
@@ -77,15 +77,15 @@ import {EditProtocolComponent} from "./edit-protocol.component";
 })
 export class ManageProtocolsComponent extends BaseGenericContainerDialog implements OnInit, OnDestroy {
 
-    @ViewChild("navigationTree", {static: false}) treeComponent: TreeComponent;
-    @ViewChild("editProtocolCmp", {static: false}) editProtocolCmp: EditProtocolComponent;
+    @ViewChild("navigationTree") treeComponent: TreeComponent;
+    @ViewChild("editProtocolCmp") editProtocolCmp: EditProtocolComponent;
 
     private protocolSubscription: Subscription;
     private protocolListSubscription: Subscription;
     private saveProtocolSubscription: Subscription;
     private deleteProtocolSubscription: Subscription;
 
-    private protocolList: any[];
+    public protocolList: any[];
 
     protected protocolType: string = '';
     protected protocolName: string = '';
@@ -95,7 +95,7 @@ export class ManageProtocolsComponent extends BaseGenericContainerDialog impleme
 
     private experimentPlatformList: any[];
 
-    private treeOptions: ITreeOptions = {
+    public treeOptions: ITreeOptions = {
         idField: "idComposite",
         displayField: "label",
         childrenField: "Protocol"
@@ -256,7 +256,7 @@ export class ManageProtocolsComponent extends BaseGenericContainerDialog impleme
         }
     }
 
-    private treeOnSelect(event: any): void {
+    public treeOnSelect(event: any): void {
         this.disableNew = true;
         this.disableDelete = true;
 
@@ -333,7 +333,7 @@ export class ManageProtocolsComponent extends BaseGenericContainerDialog impleme
         });
     }
 
-    private onNewProtocolButtonClicked() {
+    public onNewProtocolButtonClicked() {
 
         let data: any = {
             protocolType: "",
@@ -362,7 +362,7 @@ export class ManageProtocolsComponent extends BaseGenericContainerDialog impleme
         });
     }
 
-    private onDeleteProtocolButtonClicked() {
+    public onDeleteProtocolButtonClicked() {
         if (this.mostRecentlyDisplayedProtocolId
             && this.mostRecentlyDisplayedProtocolProtocolClassName) {
 
@@ -391,7 +391,7 @@ export class ManageProtocolsComponent extends BaseGenericContainerDialog impleme
         }
     }
 
-    private onRefreshButtonClicked() {
+    public onRefreshButtonClicked() {
         this.refresh();
     }
 

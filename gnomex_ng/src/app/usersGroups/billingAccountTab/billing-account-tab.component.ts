@@ -6,7 +6,8 @@ import {
     OnInit, Output,
     ViewChild,
 } from "@angular/core";
-import {ErrorStateMatcher, MatDialogConfig} from "@angular/material";
+import { ErrorStateMatcher } from "@angular/material/core";
+import { MatDialogConfig } from "@angular/material/dialog";
 
 import {DictionaryService} from "../../services/dictionary.service";
 import {PropertyService} from "../../services/property.service";
@@ -78,7 +79,7 @@ export class EditBillingAccountStateMatcher implements ErrorStateMatcher {
 })
 export class BillingAccountTabComponent implements OnInit, OnDestroy {
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
 	readonly CHARTFIELD:  string = 'CHARTFIELD';
 	readonly PO:          string = 'PO';
@@ -1660,7 +1661,7 @@ export class BillingAccountTabComponent implements OnInit, OnDestroy {
      * we need to transcribe changes into the full record.
      * @param eventOrDataHaver
      */
-    private translateChangesOntoAccountRecords(eventOrDataHaver: any): void {
+    public translateChangesOntoAccountRecords(eventOrDataHaver: any): void {
         if (!eventOrDataHaver || !eventOrDataHaver.data || !this._labInfo) {
             return;
         }
@@ -1728,7 +1729,7 @@ export class BillingAccountTabComponent implements OnInit, OnDestroy {
     private markAsPristine(): void {
         this.isDirty = false;
     }
-    private markAsDirty(): void {
+    public markAsDirty(): void {
         this.isDirty = true;
     }
 

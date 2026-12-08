@@ -1,4 +1,4 @@
-import {MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef} from "@angular/material";
+import { MAT_DIALOG_DATA, MatDialog, MatDialogConfig, MatDialogRef } from "@angular/material/dialog";
 import {AfterViewInit, ChangeDetectorRef, Component, Inject, OnInit, ViewChild} from "@angular/core";
 import {AnalysisService} from "../services/analysis.service";
 import {FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
@@ -303,7 +303,22 @@ export class CreateAnalysisComponent extends BaseGenericContainerDialog implemen
             });
 
         } else {
-            //this.resetOrganismSelection();
+            this.genomeBuildList = [];
+        }
+        this.dropBuildsOfOtherOrganisms();
+    }
+
+    /**
+     * Keeps only the chosen genome builds the current organism offers. Without this, builds picked
+     * for the previous organism stayed chosen (hidden from the list) and were saved with the new one.
+     */
+    private dropBuildsOfOtherOrganisms(): void {
+        const control = this.createAnalysisForm.get("genomeBuilds");
+        const chosen: any[] = control.value ? control.value : [];
+        const kept: any[] = chosen.filter(build =>
+            this.genomeBuildList.some(offered => offered.idGenomeBuild === build.idGenomeBuild));
+        if (kept.length !== chosen.length) {
+            control.setValue(kept);
         }
     }
 
@@ -461,6 +476,7 @@ export class CreateAnalysisComponent extends BaseGenericContainerDialog implemen
         this.genomeBuildList = this.dictionaryService.getEntriesExcludeBlank(DictionaryService.GENOME_BUILD).filter((build: any) => {
             return build.isActive === "Y" && build.idOrganism === this.createAnalysisForm.get("organism").value;
         });
+        this.dropBuildsOfOtherOrganisms();
     }
 
     public cancel() {

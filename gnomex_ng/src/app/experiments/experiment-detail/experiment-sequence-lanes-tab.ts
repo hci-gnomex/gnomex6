@@ -74,7 +74,7 @@ import {Experiment} from "../../util/models/experiment.model";
     `],
 })
 export class ExperimentSequenceLanesTab implements OnInit, OnChanges {
-    @ViewChild("lanesGrid", {static: false}) lanesGrid: AgGridAngular;
+    @ViewChild("lanesGrid") lanesGrid: AgGridAngular;
 
     @Input() editMode: boolean;
     @Input() experiment: Experiment;
@@ -87,7 +87,7 @@ export class ExperimentSequenceLanesTab implements OnInit, OnChanges {
     private samplesGridApi: GridApi;
     public samplesGridColDefs: any[] = [];
     public samplesGridData: any[] = [];
-    private selectedSample: any = null;
+    public selectedSample: any = null;
     public seqLaneFormGroup :FormGroup;
 
     private lanesGridApi: GridApi;

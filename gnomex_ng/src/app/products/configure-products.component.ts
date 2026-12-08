@@ -7,7 +7,8 @@ import {DialogsService, DialogType} from "../util/popup/dialogs.service";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {CreateSecurityAdvisorService} from "../services/create-security-advisor.service";
 import {HttpParams} from "@angular/common/http";
-import {MatDialogConfig, MatSnackBar} from "@angular/material";
+import { MatDialogConfig } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
 import {ConfigureProductTypesComponent} from "./configure-product-types.component";
 import {IGnomexErrorResponse} from "../util/interfaces/gnomex-error.response.model";
 import {UtilService} from "../services/util.service";
@@ -57,10 +58,10 @@ import {HttpUriEncodingCodec} from "../services/interceptors/http-uri-encoding-c
 export class ConfigureProductsComponent implements OnInit {
     private static CURRENCY_REGEX: RegExp = /^[0-9]*(?:\.[0-9]{0,2})?$/;
 
-    @ViewChild(TreeComponent, {static: false}) private treeComponent: TreeComponent;
+    @ViewChild(TreeComponent) private treeComponent: TreeComponent;
     public options: ITreeOptions;
     public nodes: ITreeNode[];
-    private productTypes: any[];
+    public productTypes: any[];
     private products: any[];
     private _treeModel: TreeModel | null = null;
     public get treeModel(): TreeModel | null {

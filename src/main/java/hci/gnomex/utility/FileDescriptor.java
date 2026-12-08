@@ -103,6 +103,7 @@ public class FileDescriptor extends DetailObject implements Serializable {
 				break;
 			}
 		}
+
 		// any found? if not then do as before
 		if (ext.equals("")) {
 			String[] fileParts = file.getName().split("\\.");
@@ -547,6 +548,19 @@ public class FileDescriptor extends DetailObject implements Serializable {
 			}
 
 		}
+		return (found ? "Y" : "N");
+	}
+
+	public String getIsCARTOSCOPEViewerAllowed() {
+		boolean found = false;
+		if (this.getType() != null) {
+			String extension = "." + this.getType();
+
+			if (extension.equalsIgnoreCase(Constants.CARTOSCOPE_FILE_EXTENSION)) {
+				found = true;
+			}
+		}
+
 		return (found ? "Y" : "N");
 	}
 

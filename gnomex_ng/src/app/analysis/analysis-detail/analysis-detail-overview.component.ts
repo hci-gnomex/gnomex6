@@ -1,12 +1,13 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {AnalysisService} from "../../services/analysis.service";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {IAnnotation} from "../../util/interfaces/annotation.model";
 import {IAnnotationOption} from "../../util/interfaces/annotation-option.model";
 import {AnnotationTabComponent, OrderType} from "../../util/annotation-tab.component";
 import {Subscription} from "rxjs";
 import {IRelatedObject} from "../../util/interfaces/related-objects.model";
-import {MatDialog, MatDialogConfig, MatTabChangeEvent} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
+import { MatTabChangeEvent } from "@angular/material/tabs";
 import {BrowseOrderValidateService} from "../../services/browse-order-validate.service";
 import {ConstantsService} from "../../services/constants.service";
 import {LinkToExperimentDialogComponent} from "./index";
@@ -52,7 +53,7 @@ import {HttpUriEncodingCodec} from "../../services/interceptors/http-uri-encodin
 })
 export class AnalysisDetailOverviewComponent  implements OnInit, AfterViewInit, OnDestroy {
 
-    @ViewChild(AnnotationTabComponent, {static: false}) annotTab: AnnotationTabComponent;
+    @ViewChild(AnnotationTabComponent) annotTab: AnnotationTabComponent;
 
     public annotations: any = [];
     public analysis: any;
@@ -76,6 +77,7 @@ export class AnalysisDetailOverviewComponent  implements OnInit, AfterViewInit, 
 
     constructor(public analysisService: AnalysisService,
                 private route: ActivatedRoute,
+                private router: Router,
                 private dialog: MatDialog,
                 private secAdvisor: CreateSecurityAdvisorService,
                 public constService: ConstantsService,
@@ -323,11 +325,22 @@ export class AnalysisDetailOverviewComponent  implements OnInit, AfterViewInit, 
             this.dialogsService.confirm(warningMessage).subscribe((result: any) => {
                 if(result) {
                     this.changeEditMode();
+                    this.reloadSavedAnalysis();
                 }
             });
         } else {
             this.changeEditMode();
         }
+    }
+
+    /**
+     * After the user discards their edits, show the saved analysis again. The tabs only fill their
+     * forms from the route's resolved data, so leaving edit mode alone left the discarded values on
+     * screen as if they had been saved. Navigating to the same URL re-runs AnalysisResolverService
+     * (runGuardsAndResolvers: 'always', onSameUrlNavigation: 'reload'), and every tab refills.
+     */
+    private reloadSavedAnalysis(): void {
+        this.router.navigateByUrl(this.router.url);
     }
 
     changeEditMode() {

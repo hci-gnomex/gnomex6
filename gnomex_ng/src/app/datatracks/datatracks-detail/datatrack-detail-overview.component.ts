@@ -7,7 +7,7 @@ import {ConstantsService} from "../../services/constants.service";
 import {GnomexService} from "../../services/gnomex.service";
 import {DialogsService, DialogType} from "../../util/popup/dialogs.service";
 import {HttpParams} from "@angular/common/http";
-import {MatDialog, MatDialogConfig} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {ShareLinkDialogComponent} from "../../util/share-link-dialog.component";
 import {DatatracksSummaryTabComponent} from "./datatracks-summary-tab.component";
 import {AnnotationTabComponent, OrderType} from "../../util/annotation-tab.component";
@@ -50,10 +50,10 @@ import {HttpUriEncodingCodec} from "../../services/interceptors/http-uri-encodin
 })
 export class DatatracksDetailOverviewComponent implements OnInit, AfterViewInit, OnDestroy {
 
-    @ViewChild(DatatracksSummaryTabComponent, {static: false}) summaryComponet: DatatracksSummaryTabComponent;
-    @ViewChild(AnnotationTabComponent, {static: false}) annotationComponent: AnnotationTabComponent;
-    @ViewChild(DatatracksVisibilityTabComponent, {static: false}) visibilityComponent: DatatracksVisibilityTabComponent;
-    @ViewChild(DatatracksFilesTabComponent, {static: false}) filesComponent: DatatracksFilesTabComponent;
+    @ViewChild(DatatracksSummaryTabComponent) summaryComponet: DatatracksSummaryTabComponent;
+    @ViewChild(AnnotationTabComponent) annotationComponent: AnnotationTabComponent;
+    @ViewChild(DatatracksVisibilityTabComponent) visibilityComponent: DatatracksVisibilityTabComponent;
+    @ViewChild(DatatracksFilesTabComponent) filesComponent: DatatracksFilesTabComponent;
 
     public dtOverviewForm: FormGroup;
     public annotations: IAnnotation[];
@@ -268,6 +268,23 @@ export class DatatracksDetailOverviewComponent implements OnInit, AfterViewInit,
         });
     }
 
+    /*
+    makeCartOScopeLinks() {
+
+        this.showSpinner = true;
+        let params: HttpParams = new HttpParams().set("requestType", "CARTOSCOPE")
+            .set("idDataTrack", this.datatrack.idDataTrack);
+
+        this.dataTrackService.makeCartOScopeLinks(params).pipe(first()).subscribe(resp => {
+            this.showSpinner = false;
+            if (resp ) {
+            }
+        }, (err:IGnomexErrorResponse) => {
+            this.showSpinner = false;
+        });
+    }
+
+*/
     destroyLinks(): void {
         this.showSpinner = true;
         this.dataTrackService.destroyLinks().pipe(first())

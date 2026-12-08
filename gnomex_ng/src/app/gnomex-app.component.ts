@@ -15,6 +15,7 @@ import {DictionaryService} from "./services/dictionary.service";
 import {AuthenticationService} from "./auth/authentication.service";
 import {NavigationService} from "./services/navigation.service";
 import {AriaAnnouncerService} from "./util/accessibility/aria-announcer.service";
+import {pageTitleFor} from "./util/page-title";
 
 /**
  * The gnomex application component.
@@ -35,26 +36,9 @@ export class GnomexAppComponent implements OnInit {
 
 
 
-  @ViewChild(HeaderComponent, {static: false})
+  @ViewChild(HeaderComponent)
 
   private _primaryNavEnabled: Observable<boolean>;
-
-  // Maps route URL segments to human-readable page titles (WCAG 2.4.2)
-  private static readonly ROUTE_TITLES: {[key: string]: string} = {
-    "home":            "Home — GNomEx",
-    "authenticate":    "Sign In — GNomEx",
-    "experiments":     "Experiments — GNomEx",
-    "analysis":        "Analysis — GNomEx",
-    "datatracks":      "Data Tracks — GNomEx",
-    "topics":          "Topics — GNomEx",
-    "billing":         "Billing — GNomEx",
-    "products":        "Products — GNomEx",
-    "reports":         "Reports — GNomEx",
-    "workflow":        "Workflow — GNomEx",
-    "configuration":   "Configuration — GNomEx",
-    "usersGroups":     "Users & Groups — GNomEx",
-    "upload":          "Upload — GNomEx",
-  };
 
 
   constructor(private authenticationService: AuthenticationService,
@@ -73,9 +57,7 @@ export class GnomexAppComponent implements OnInit {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e: NavigationEnd) => {
-        const segment = e.urlAfterRedirects.split("/").find(s => s && !s.startsWith("?")) || "home";
-        const title = GnomexAppComponent.ROUTE_TITLES[segment] || "GNomEx";
-        this.titleService.setTitle(title);
+        this.titleService.setTitle(pageTitleFor(e.urlAfterRedirects));
       });
   }
 
@@ -90,20 +72,19 @@ export class GnomexAppComponent implements OnInit {
 
   }
 
+  /**
+   * Moves focus past both header rows to the <main> landmark (WCAG 2.4.1), so the next Tab
+   * reaches the page's first control. <main> is only focusable while it holds that focus; a
+   * permanent tabindex would let mouse clicks on blank areas focus it.
+   */
   skipToMain(): void {
-    const nav = document.getElementById('main-nav');
-    if (!nav) { return; }
+    const main = document.getElementById('main-content');
+    if (!main) { return; }
 
-    const firstFocusable = nav.querySelector<HTMLElement>(
-      'button:not([disabled]):not([hidden]), a[href]'
-    );
-
-    if (firstFocusable) {
-      firstFocusable.focus();
-    } else {
-      nav.setAttribute('tabindex', '-1');
-      nav.focus();
-    }
+    main.setAttribute('tabindex', '-1');
+    main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true });
+    main.focus();
+    main.scrollIntoView({ block: 'start' });
   }
 
 }

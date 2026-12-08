@@ -141,7 +141,7 @@ export class TabConfirmIlluminaComponent implements OnInit, OnDestroy {
     }
 
 
-    @ViewChild('oneEmWidth', {static: false}) oneEmWidth: ElementRef;
+    @ViewChild('oneEmWidth') oneEmWidth: ElementRef;
 
     public get experiment(): Experiment {
         return this._experiment;
@@ -167,7 +167,7 @@ export class TabConfirmIlluminaComponent implements OnInit, OnDestroy {
     private seqLaneTypeLabel: string;
     private gridApi: GridApi;
     private columnApi: any;
-    private samplesGridConfirmColumnDefs: any;
+    public samplesGridConfirmColumnDefs: any;
     private requestPropsColumnDefs: any;
     private organisms: any[] = [];
 

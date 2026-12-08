@@ -6,7 +6,7 @@ import {
     Inject, OnInit,
     ViewChild,
 } from "@angular/core";
-import {DialogPosition, MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { DialogPosition, MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import {ActionType} from "../interfaces/generic-dialog-action.model";
 import {DialogType} from "./dialogs.service";
 
@@ -116,7 +116,7 @@ import {DialogType} from "./dialogs.service";
 }) export class AlertDialogComponent implements OnInit {
     public type: any = DialogType;
 
-    @ViewChild("topmostLeftmost", {static: false}) topmostLeftmost: ElementRef;
+    @ViewChild("topmostLeftmost") topmostLeftmost: ElementRef;
 
     public message: string[] = null;
     public title: string = "";

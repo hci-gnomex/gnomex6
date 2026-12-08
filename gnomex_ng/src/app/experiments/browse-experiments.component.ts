@@ -25,7 +25,7 @@ import {Subscription} from 'rxjs';
 import {ActivatedRoute, NavigationEnd, NavigationExtras, ParamMap, Router} from '@angular/router';
 import {CreateSecurityAdvisorService} from '../services/create-security-advisor.service';
 import {CreateProjectComponent} from './create-project.component';
-import {MatDialog, MatDialogConfig} from '@angular/material';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import {MoveToDialogComponent, MoveToDialogResult, MoveToTarget} from '../util/move-to-dialog/move-to-dialog.component';
 import {LabListService} from '../services/lab-list.service';
 import {DialogsService, DialogType} from '../util/popup/dialogs.service';
@@ -102,7 +102,7 @@ const VIEW_LIMIT_EXPERIMENTS = 'view_limit_experiments';
 
 export class BrowseExperimentsComponent implements OnInit, OnDestroy, AfterViewInit {
 
-    @ViewChild('tree', {static: false}) treeComponent: TreeComponent;
+    @ViewChild('tree') treeComponent: TreeComponent;
     toggleButton = 'Expand Projects';
 
     /**
@@ -757,7 +757,15 @@ export class BrowseExperimentsComponent implements OnInit, OnDestroy, AfterViewI
             navExtras.relativeTo = this.route;
             navExtras.queryParamsHandling = 'merge';
             this.dialogsService.startDefaultSpinnerDialog();
-            this.router.navigate(navArray, navExtras);
+            // The opened page stops the spinner. If it never opens (e.g. the server refuses the
+            // project or experiment and the error has been shown), stop it here or it blocks the page.
+            this.router.navigate(navArray, navExtras).then((navigated: boolean) => {
+                if (!navigated) {
+                    this.dialogsService.stopAllSpinnerDialogs();
+                }
+            }, () => {
+                this.dialogsService.stopAllSpinnerDialogs();
+            });
 
         } else {
             this.navService.emitResetNavModeSubject('detail');

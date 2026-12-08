@@ -11,7 +11,7 @@ import {AnalysisService} from "../../services/analysis.service";
 import {GnomexStringUtilService} from "../../services/gnomex-string-util.service";
 import {LabListService} from "../../services/lab-list.service";
 import {CreateAnalysisComponent} from "../create-analysis.component";
-import {MatDialog, MatDialogConfig} from "@angular/material";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {DeleteAnalysisComponent} from "../delete-analysis.component";
 import {ConstantsService} from "../../services/constants.service";
 import {DialogsService} from "../../util/popup/dialogs.service";
@@ -150,8 +150,8 @@ export class AnalysisTab extends PrimaryTab implements OnInit {
     private selectedTreeNodeSubscript: Subscription;
     private labList = [];
     private createAnalysisData: any;
-    private enableRemoveAnalysis: boolean = false;
-    private enableCreateAnalysis: boolean = true;
+    public enableRemoveAnalysis: boolean = false;
+    public enableCreateAnalysis: boolean = true;
     private labs: any[] = [];
     private analysisTabNode: any;
 

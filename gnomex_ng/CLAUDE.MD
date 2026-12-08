@@ -160,6 +160,12 @@ npm run build                         # Build for production
 ./gradlew makeSQLServer
 ```
 
+## Jira Automation Rules
+- **Project Key**: "GNomEx 6.0"
+- When asked to log a bug or task, use `jira_create_issue` with a clear summary, acceptance criteria in the description, and appropriate issue type (`Bug`, `Task`, `Improvement` or `Story`).
+- When a PR or feature implementation is finished, update the corresponding ticket using `jira_transition_issue` to move it to "P/O VALIDATION" and call `jira_add_comment` with a summary of changed files.
+
+
 ## Security Considerations
 
 - Apache Shiro manages authentication and authorization
