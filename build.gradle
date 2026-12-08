@@ -122,7 +122,7 @@ dependencies {
     providedCompile project(':gnomex_tomcat_support')
 
     //Tomcat
-    implementation group: 'org.hibernate', name: 'hibernate-core', version: '5.2.2.Final'
+    implementation group: 'org.hibernate', name: 'hibernate-core', version: '7.4.17.Final'
     implementation group: 'org.slf4j', name: 'slf4j-api', version: '1.7.+'
 
     // Source: https://mvnrepository.com/artifact/com.duosecurity/duo-universal-sdk
