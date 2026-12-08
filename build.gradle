@@ -140,7 +140,7 @@ dependencies {
     implementation group: 'org.jboss.resteasy', name: 'resteasy-cdi', version: '3.0.19.Final'
 
     // CDI Related
-    providedCompile group: 'javax.ejb', name: 'javax.ejb-api', version: '3.2'
+    providedCompile group: 'javax.ejb', name: 'javax.ejb-api', version: '3.2.2'
     providedCompile group: 'javax.enterprise', name: 'cdi-api', version: '1.2'
     runtimeOnly group: 'org.jboss.weld.servlet', name: 'weld-servlet', version: '2.4.1.Final'
 
