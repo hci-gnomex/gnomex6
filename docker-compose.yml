@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gnomex
+      MYSQL_USER: gnomex
+      MYSQL_PASSWORD: gnomex
+    ports:
+      - "3306:3306"
+    volumes:
+      - gnomex-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gnomex:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      GNOMEX_DB_DRIVER: com.mysql.jdbc.Driver
+      GNOMEX_DB_URL: "jdbc:mysql://db:3306/gnomex?useSSL=false&allowPublicKeyRetrieval=true"
+      GNOMEX_DB_USER: gnomex
+      GNOMEX_DB_PASSWORD: gnomex
+      GNOMEX_MAIL_SERVER: localhost
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - gnomex-data:/gnomex
+
+volumes:
+  gnomex-db:
+  gnomex-data:

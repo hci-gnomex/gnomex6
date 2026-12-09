@@ -1,0 +1,50 @@
+# Git
+.git
+.gitignore
+.github
+
+# IDE
+.idea
+*.iml
+.classpath
+.project
+.settings
+
+# Build output
+build/
+dist/
+out/
+classes/
+build-eclipse/
+
+# Node modules (reinstalled in Docker build)
+gnomex_ng/node_modules/
+e2e/node_modules/
+
+# Gradle caches
+.gradle/
+
+# OS files
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+
+# Docs
+doc/
+*.md
+LICENSE.txt
+README*.txt
+
+# Misc dev files
+gnomex_ng/bun.*
+gnomex_ng/Document1.txt
+gnomex_ng/.npmrc
+gnomex_ng/readit.md
+gnomex_ng/src/app/util/*.class
+gnomex_ng/src/app/util/*.bat
+gnomex_ng/src/app/util/*.out
+
+# E2E tests (not needed for Docker image)
+e2e/
