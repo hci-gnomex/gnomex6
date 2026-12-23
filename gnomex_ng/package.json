@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "~0.901.15",
-    "@angular/cli": "^9.1.15",
+    "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^9.1.13",
     "@angular/language-service": "^9.1.13",
     "@types/chart.js": "^2.7.53",
