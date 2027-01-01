@@ -75,7 +75,7 @@ dependencies {
     implementation "org.apache.shiro:shiro-web:1.4.0"
     implementation "org.apache.shiro:shiro-aspectj:1.4.0"
 
-    implementation group: 'com.fasterxml.jackson.jaxrs', name: 'jackson-jaxrs-json-provider', version: '2.6.3'
+    implementation group: 'com.fasterxml.jackson.jaxrs', name: 'jackson-jaxrs-json-provider', version: '2.23.1'
     implementation fileTree(dir: 'libEnv', include: 'jakarta.mail-api-2.1.3.jar')
     implementation fileTree(dir: 'libEnv', include: 'jakarta.activation-api-2.1.3.jar')
     implementation fileTree(dir: 'libEnv', include: 'angus-mail-2.0.3.jar')
